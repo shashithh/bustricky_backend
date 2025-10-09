@@ -1,38 +1,43 @@
+// routes/busRoutes.js
 import express from "express";
-import Bus from "../models/Bus.js";
+import {
+  getAllBuses,
+  getBusById,
+  getBusByBusId,
+  createBus,
+  updateBus,
+  deleteBus,
+  getBusesByRoute,
+} from "../controllers/busController.js";
 
 const router = express.Router();
 
-// Get all buses
-router.get("/", async (req, res) => {
-  try {
-    const buses = await Bus.find();
-    res.json(buses);
-  } catch (err) {
-    res.status(500).json({ message: "Server error", error: err.message });
-  }
-});
+// @route   GET /api/buses
+// @desc    Get all buses
+router.get("/", getAllBuses);
 
-// Get bus by ID
-router.get("/:busId", async (req, res) => {
-  try {
-    const bus = await Bus.findById(req.params.busId);
-    if (!bus) return res.status(404).json({ message: "Bus not found" });
-    res.json(bus);
-  } catch (err) {
-    res.status(500).json({ message: "Server error", error: err.message });
-  }
-});
+// @route   GET /api/buses/route/:route
+// @desc    Get buses by route
+router.get("/route/:route", getBusesByRoute);
 
-// Optional: Create bus (for testing / seeding)
-router.post("/", async (req, res) => {
-  try {
-    const bus = new Bus(req.body);
-    await bus.save();
-    res.status(201).json(bus);
-  } catch (err) {
-    res.status(400).json({ message: "Invalid data", error: err.message });
-  }
-});
+// @route   GET /api/buses/busId/:busId
+// @desc    Get bus by busId (custom ID)
+router.get("/busId/:busId", getBusByBusId);
+
+// @route   GET /api/buses/:id
+// @desc    Get single bus by MongoDB _id
+router.get("/:id", getBusById);
+
+// @route   POST /api/buses
+// @desc    Create new bus
+router.post("/", createBus);
+
+// @route   PUT /api/buses/:id
+// @desc    Update bus
+router.put("/:id", updateBus);
+
+// @route   DELETE /api/buses/:id
+// @desc    Delete bus
+router.delete("/:id", deleteBus);
 
 export default router;

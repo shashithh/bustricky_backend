@@ -5,11 +5,9 @@ import Counter from "./Counter.js";
 const busSchema = new mongoose.Schema(
   {
     busId: { type: Number, unique: true }, // Auto-increment ID
-    name: { type: String, required: true },
-    routeId: { type: Number, required: true }, // Reference to Route
-    departureTime: { type: String, required: true },
-    availableSeats: { type: Number, default: 40 },
-    price: { type: Number, required: true }
+    bus_number: { type: String, required: true, unique: true },
+    driver_name: { type: String, required: true },
+    bus_route: { type: String, required: true },
   },
   { timestamps: true }
 );
